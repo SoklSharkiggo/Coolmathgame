@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://ci38w50ixsyee"]
+
+[ext_resource type="Texture2D" uid="uid://uylstoeg7weo" path="res://icon.svg" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://dhwcehra7bvut" path="res://Scenes/player.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://b03ebr2wvvevw" path="res://Scenes/wall.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://dp2xbb32alw8t" path="res://Scenes/roundmanager.tscn" id="4_kry3j"]
+[ext_resource type="Script" uid="uid://bqeixhrmudisr" path="res://Scripts/autoload.gd" id="5_21xkr"]
+
+[node name="Main" type="Node2D" unique_id=1010173669]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=344837400]
+
+[node name="Main Clock" parent="CanvasLayer" unique_id=7755022 instance=ExtResource("4_kry3j")]
+position = Vector2(1825, -3)
+
+[node name="Walls" type="Node" parent="." unique_id=1497932419]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2065211277]
+position = Vector2(537, 411)
+scale = Vector2(22.71875, 22.71875)
+texture = ExtResource("1_jjgbg")
+
+[node name="Player" parent="." unique_id=1794362963 instance=ExtResource("2_bo1nx")]
+position = Vector2(-277, 211)
+
+[node name="Wall" parent="." unique_id=1979667232 instance=ExtResource("3_8gbba")]
+position = Vector2(93, 679)
+
+[node name="Wall2" parent="." unique_id=4370039 instance=ExtResource("3_8gbba")]
+position = Vector2(301, 662)
+
+[node name="Wall3" parent="." unique_id=737959609 instance=ExtResource("3_8gbba")]
+position = Vector2(660, 639)
+rotation = 1.975843
+
+[node name="Autoload" type="Node" parent="." unique_id=1530690763]
+script = ExtResource("5_21xkr")

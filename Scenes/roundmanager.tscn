@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dp2xbb32alw8t"]
+
+[ext_resource type="Script" uid="uid://dnp1eu32ahh2o" path="res://Scripts/roundmanager.gd" id="1_jivja"]
+
+[node name="Clock" type="Node2D" unique_id=7755022]
+script = ExtResource("1_jivja")
+
+[node name="Timer" type="Timer" parent="." unique_id=213520459]
+wait_time = 60.0
+
+[node name="Node" type="Node2D" parent="." unique_id=254626712]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node" unique_id=411740529]
+
+[node name="Label" type="Label" parent="Node" unique_id=1250269396]
+offset_right = 186.0
+offset_bottom = 45.0
+theme_override_font_sizes/font_size = 64
+text = "Main clock"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
