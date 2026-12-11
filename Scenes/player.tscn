@@ -12,7 +12,7 @@ script = ExtResource("1_cvnsp")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=606966838]
 texture = ExtResource("1_v0iea")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=67353412]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=67353412 groups=["player"]]
 position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_cvnsp")
 

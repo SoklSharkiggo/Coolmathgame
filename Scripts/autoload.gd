@@ -9,3 +9,4 @@ func nextround():
 	roundd += 1
 	timer = floor((timer*0.9)+1)
 	
+signal collected

@@ -15,23 +15,60 @@ position = Vector2(1825, -3)
 
 [node name="Walls" type="Node" parent="." unique_id=1497932419]
 
+[node name="Wall" parent="Walls" unique_id=1979667232 instance=ExtResource("3_8gbba")]
+position = Vector2(93, 679)
+
+[node name="Wall2" parent="Walls" unique_id=4370039 instance=ExtResource("3_8gbba")]
+position = Vector2(301, 662)
+
+[node name="Wall3" parent="Walls" unique_id=737959609 instance=ExtResource("3_8gbba")]
+position = Vector2(660, 639)
+rotation = 1.975843
+
 [node name="Background" type="Sprite2D" parent="." unique_id=2065211277]
 position = Vector2(537, 411)
 scale = Vector2(22.71875, 22.71875)
 texture = ExtResource("1_jjgbg")
 
-[node name="Player" parent="." unique_id=1794362963 instance=ExtResource("2_bo1nx")]
+[node name="player" parent="." unique_id=1794362963 groups=["player"] instance=ExtResource("2_bo1nx")]
 position = Vector2(-277, 211)
-
-[node name="Wall" parent="." unique_id=1979667232 instance=ExtResource("3_8gbba")]
-position = Vector2(93, 679)
-
-[node name="Wall2" parent="." unique_id=4370039 instance=ExtResource("3_8gbba")]
-position = Vector2(301, 662)
-
-[node name="Wall3" parent="." unique_id=737959609 instance=ExtResource("3_8gbba")]
-position = Vector2(660, 639)
-rotation = 1.975843
 
 [node name="Autoload" type="Node" parent="." unique_id=1530690763]
 script = ExtResource("5_21xkr")
+
+[node name="CMSpawnpoints" type="Node" parent="." unique_id=1791171202]
+
+[node name="sp" type="Marker2D" parent="CMSpawnpoints" unique_id=830624531]
+position = Vector2(171, 1534)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp" unique_id=621022022]
+modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
+texture = ExtResource("1_jjgbg")
+
+[node name="sp2" type="Marker2D" parent="CMSpawnpoints" unique_id=996270341]
+position = Vector2(-695, 1216)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp2" unique_id=448357885]
+modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
+texture = ExtResource("1_jjgbg")
+
+[node name="sp3" type="Marker2D" parent="CMSpawnpoints" unique_id=776304964]
+position = Vector2(1033, 1277)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp3" unique_id=1655300557]
+modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
+texture = ExtResource("1_jjgbg")
+
+[node name="sp4" type="Marker2D" parent="CMSpawnpoints" unique_id=1270239137]
+position = Vector2(1617, 588)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp4" unique_id=782950054]
+modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
+texture = ExtResource("1_jjgbg")
+
+[node name="sp5" type="Marker2D" parent="CMSpawnpoints" unique_id=1975674567]
+position = Vector2(1617, 588)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp5" unique_id=1333386940]
+modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
+texture = ExtResource("1_jjgbg")
