@@ -1,20 +1,54 @@
 [gd_scene format=3 uid="uid://dhwcehra7bvut"]
 
 [ext_resource type="Script" uid="uid://4pcly81bl86g" path="res://Scripts/player.gd" id="1_cvnsp"]
-[ext_resource type="Texture2D" uid="uid://uylstoeg7weo" path="res://icon.svg" id="1_v0iea"]
+[ext_resource type="Texture2D" uid="uid://b881qviryka6a" path="res://Art/girl.png" id="3_3smsa"]
 [ext_resource type="Texture2D" uid="uid://dvipjwamkesux" path="res://Art/2d_lights_and_shadows_neutral_point_light.webp" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://cpir30oetp8sv" path="res://Art/girlr1.png" id="3_fkybt"]
+[ext_resource type="Texture2D" uid="uid://bg1xo53m2pp6c" path="res://Art/girl2.png" id="4_8erm5"]
+[ext_resource type="Texture2D" uid="uid://b4m3rto3t2p1w" path="res://Art/girlr2.png" id="4_x3wgy"]
+[ext_resource type="Texture2D" uid="uid://cudoyabnpqj26" path="res://Art/girlr3.png" id="5_3smsa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(127, 125)
+size = Vector2(308, 317)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8erm5"]
+animations = [{
+"frames": [],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_3smsa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_8erm5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_fkybt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_x3wgy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_3smsa")
+}],
+"loop": 0,
+"name": &"walk",
+"speed": 4.0
+}]
 
 [node name="Player" type="CharacterBody2D" unique_id=1794362963]
 script = ExtResource("1_cvnsp")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=606966838]
-texture = ExtResource("1_v0iea")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=67353412 groups=["player"]]
-position = Vector2(-0.5, 0.5)
+position = Vector2(12, 10.5)
 shape = SubResource("RectangleShape2D_cvnsp")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=537643324]
@@ -23,3 +57,10 @@ shape = SubResource("RectangleShape2D_cvnsp")
 shadow_enabled = true
 texture = ExtResource("3_6t5aa")
 texture_scale = 3.0
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11127853]
+scale = Vector2(0.4, 0.4)
+sprite_frames = SubResource("SpriteFrames_8erm5")
+animation = &"walk"
+frame = 2
+frame_progress = 1.0
