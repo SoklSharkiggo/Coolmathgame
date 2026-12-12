@@ -9,7 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cudoyabnpqj26" path="res://Art/girlr3.png" id="5_3smsa"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(308, 317)
+size = Vector2(110, 99)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8erm5"]
 animations = [{
@@ -45,15 +45,17 @@ animations = [{
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=1794362963]
+position = Vector2(-10, -157)
 script = ExtResource("1_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=67353412 groups=["player"]]
-position = Vector2(12, 10.5)
+position = Vector2(-17, 95.5)
 shape = SubResource("RectangleShape2D_cvnsp")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=537643324]
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=873287097]
+energy = 2.0
 shadow_enabled = true
 texture = ExtResource("3_6t5aa")
 texture_scale = 3.0

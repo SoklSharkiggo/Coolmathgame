@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b03ebr2wvvevw"]
+
+[ext_resource type="Texture2D" uid="uid://wm07s7af4c7q" path="res://Art/desk.png" id="1_ix8et"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yjehn"]
+size = Vector2(1068, 358)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_6bp64"]
+polygon = PackedVector2Array(504, -311, 475, -325, -487, -324, -523, -298, -520, -266, 504, -275)
+
+[node name="Table" type="StaticBody2D" unique_id=1979667232]
+position = Vector2(22, -400)
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=665100906]
+texture = ExtResource("1_ix8et")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1668505598]
+position = Vector2(2, 44)
+shape = SubResource("RectangleShape2D_yjehn")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1626384711]
+occluder = SubResource("OccluderPolygon2D_6bp64")
