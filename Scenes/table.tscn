@@ -6,10 +6,11 @@
 size = Vector2(1068, 358)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_6bp64"]
-polygon = PackedVector2Array(504, -311, 475, -325, -487, -324, -523, -298, -520, -266, 504, -275)
+polygon = PackedVector2Array(769, 295, 735, 275, -226, 278, -263, 302, -264, 340, 772, 331)
 
 [node name="Table" type="StaticBody2D" unique_id=1979667232]
-position = Vector2(22, -400)
+y_sort_enabled = true
+position = Vector2(32, -229)
 collision_mask = 0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=665100906]
@@ -20,4 +21,5 @@ position = Vector2(2, 44)
 shape = SubResource("RectangleShape2D_yjehn")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="." unique_id=1626384711]
+position = Vector2(-259, -604)
 occluder = SubResource("OccluderPolygon2D_6bp64")

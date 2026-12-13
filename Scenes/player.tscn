@@ -1,15 +1,19 @@
 [gd_scene format=3 uid="uid://dhwcehra7bvut"]
 
 [ext_resource type="Script" uid="uid://4pcly81bl86g" path="res://Scripts/player.gd" id="1_cvnsp"]
+[ext_resource type="Script" uid="uid://vwvgi40tgumn" path="res://Scripts/camera_2d.gd" id="2_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://b881qviryka6a" path="res://Art/girl.png" id="3_3smsa"]
 [ext_resource type="Texture2D" uid="uid://dvipjwamkesux" path="res://Art/2d_lights_and_shadows_neutral_point_light.webp" id="3_6t5aa"]
+[ext_resource type="Texture2D" uid="uid://11ucnanwh1ob" path="res://Art/girlcoffee1.png" id="3_f1ek2"]
 [ext_resource type="Texture2D" uid="uid://cpir30oetp8sv" path="res://Art/girlr1.png" id="3_fkybt"]
 [ext_resource type="Texture2D" uid="uid://bg1xo53m2pp6c" path="res://Art/girl2.png" id="4_8erm5"]
+[ext_resource type="Texture2D" uid="uid://dxluytuhb0644" path="res://Art/girlcoffee2.png" id="4_tx1dd"]
 [ext_resource type="Texture2D" uid="uid://b4m3rto3t2p1w" path="res://Art/girlr2.png" id="4_x3wgy"]
 [ext_resource type="Texture2D" uid="uid://cudoyabnpqj26" path="res://Art/girlr3.png" id="5_3smsa"]
+[ext_resource type="Texture2D" uid="uid://lq8y45ox37fq" path="res://Art/girlsleep.png" id="6_gymyn"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_cvnsp"]
-size = Vector2(110, 99)
+[sub_resource type="CircleShape2D" id="CircleShape2D_r0aj5"]
+radius = 64.04881
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8erm5"]
 animations = [{
@@ -17,6 +21,34 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_f1ek2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_f1ek2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tx1dd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_f1ek2")
+}],
+"loop": 0,
+"name": &"drink",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_gymyn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_gymyn")
+}],
+"loop": 0,
+"name": &"fired",
+"speed": 0.5
 }, {
 "frames": [{
 "duration": 1.0,
@@ -50,19 +82,20 @@ script = ExtResource("1_cvnsp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=67353412 groups=["player"]]
 position = Vector2(-17, 95.5)
-shape = SubResource("RectangleShape2D_cvnsp")
+shape = SubResource("CircleShape2D_r0aj5")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=537643324]
+script = ExtResource("2_tx1dd")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=873287097]
-energy = 2.0
+energy = 1.5
 shadow_enabled = true
 texture = ExtResource("3_6t5aa")
-texture_scale = 3.0
+texture_scale = 3.5
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=11127853]
 scale = Vector2(0.4, 0.4)
 sprite_frames = SubResource("SpriteFrames_8erm5")
-animation = &"walk"
-frame = 2
+animation = &"drink"
+frame = 3
 frame_progress = 1.0

@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dy7hwbongouhg"]
 
 [ext_resource type="Script" uid="uid://bqjuuc40l1lug" path="res://Scripts/coffeemachene.gd" id="1_h6mce"]
-[ext_resource type="Texture2D" uid="uid://uylstoeg7weo" path="res://icon.svg" id="2_7yjtb"]
+[ext_resource type="Texture2D" uid="uid://cdmugsuljna3c" path="res://Art/coffee1.png" id="2_h6mce"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6bp64"]
-size = Vector2(136, 131)
+size = Vector2(596, 778)
 
 [node name="Coffeemachene" type="Area2D" unique_id=555952240]
 collision_layer = 0
@@ -12,11 +12,12 @@ script = ExtResource("1_h6mce")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1732616152]
 modulate = Color(0.39877895, 0.25069124, 0.10082423, 1)
-skew = 1.0454522
-texture = ExtResource("2_7yjtb")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_h6mce")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=444332017]
-position = Vector2(-1, -1.5)
+position = Vector2(5, 5)
+scale = Vector2(0.25, 0.25)
 shape = SubResource("RectangleShape2D_6bp64")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

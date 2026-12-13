@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dssxrgnewymrl"]
+
+[ext_resource type="PackedScene" uid="uid://dlrcgn1wkqagm" path="res://Scenes/walls/basewall.tscn" id="1_f5rmt"]
+[ext_resource type="Texture2D" uid="uid://pbm0oc3xjhuq" path="res://Art/walls/wallvdown.png" id="2_tv756"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4q5nq"]
+size = Vector2(6, 42)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jnpp2"]
+polygon = PackedVector2Array(-3, -23, 3, -23, 3, 20, -3, 20)
+
+[node name="Basewall" unique_id=1582238851 instance=ExtResource("1_f5rmt")]
+
+[node name="Sprite2D" parent="." index="0" unique_id=2098657688]
+texture = ExtResource("2_tv756")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1438341314]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_4q5nq")
+
+[node name="LightOccluder2D" parent="." index="2" unique_id=1118312650]
+occluder = SubResource("OccluderPolygon2D_jnpp2")

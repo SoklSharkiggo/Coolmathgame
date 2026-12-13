@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://2uj2q1qsfpfl"]
+
+[ext_resource type="Texture2D" uid="uid://bodvv5r40335h" path="res://Art/cover.png" id="1_3bxa3"]
+[ext_resource type="Script" uid="uid://bdnevc28wj5jm" path="res://Scripts/start.gd" id="1_r48yj"]
+
+[node name="menu" type="Control" unique_id=1903824690]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_r48yj")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1601086131]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=154332542]
+position = Vector2(37.250023, -1.8749886)
+scale = Vector2(1.1013182, 1.1013182)
+texture = ExtResource("1_3bxa3")
+
+[node name="Label" type="Label" parent="." unique_id=393642542]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 335.0
+offset_right = 840.0
+offset_bottom = 423.0
+theme_override_font_sizes/font_size = 64
+text = "Press any key to start"

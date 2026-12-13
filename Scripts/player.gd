@@ -4,6 +4,8 @@ extends CharacterBody2D
 @onready var anim = $AnimatedSprite2D
 
 func _physics_process(_delta: float) -> void:
+	if Autoload.dead == true:
+		return
 	var input_direction := Input.get_vector("left", "right", "up", "down")
 	
 	velocity = input_direction * speed

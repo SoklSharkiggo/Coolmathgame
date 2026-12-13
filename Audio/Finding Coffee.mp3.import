@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://8b8php4pg54h"
+path="res://.godot/imported/Finding Coffee.mp3-6e28bb3e238f5521f981b9a251a074d9.mp3str"
+
+[deps]
+
+source_file="res://Audio/Finding Coffee.mp3"
+dest_files=["res://.godot/imported/Finding Coffee.mp3-6e28bb3e238f5521f981b9a251a074d9.mp3str"]
+
+[params]
+
+loop=true
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

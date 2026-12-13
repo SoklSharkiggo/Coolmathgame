@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://cwfkyvyrueqac"]
+
+[ext_resource type="PackedScene" uid="uid://b03ebr2wvvevw" path="res://Scenes/table.tscn" id="1_ughjk"]
+[ext_resource type="Texture2D" uid="uid://bmj8erowdkhho" path="res://Art/chair.png" id="2_3y41w"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_h1bgf"]
+radius = 77.0
+height = 420.0
+
+[node name="Table" unique_id=1979667232 instance=ExtResource("1_ughjk")]
+position = Vector2(-4, -65)
+
+[node name="Sprite2D" parent="." index="0" unique_id=665100906]
+texture = ExtResource("2_3y41w")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1668505598]
+position = Vector2(5, 324)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_h1bgf")
+
+[node name="LightOccluder2D" parent="." index="2" unique_id=1626384711]
+visible = false

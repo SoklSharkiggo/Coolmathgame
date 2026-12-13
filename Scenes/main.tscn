@@ -1,11 +1,23 @@
 [gd_scene format=3 uid="uid://ci38w50ixsyee"]
 
-[ext_resource type="Texture2D" uid="uid://uylstoeg7weo" path="res://icon.svg" id="1_jjgbg"]
 [ext_resource type="PackedScene" uid="uid://ox0enivoehp" path="res://Scenes/round_label.tscn" id="2_21xkr"]
 [ext_resource type="PackedScene" uid="uid://dhwcehra7bvut" path="res://Scenes/player.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://u8wm8720c4n5" path="res://Scenes/walls/wallmid.tscn" id="3_jkdf5"]
+[ext_resource type="Texture2D" uid="uid://daw85ux2xg5fm" path="res://Art/purple.png" id="3_wsu2k"]
+[ext_resource type="Texture2D" uid="uid://dirwckw4hqq30" path="res://Art/fired.png" id="4_k12tt"]
 [ext_resource type="PackedScene" uid="uid://dp2xbb32alw8t" path="res://Scenes/roundmanager.tscn" id="4_kry3j"]
 [ext_resource type="Script" uid="uid://bqeixhrmudisr" path="res://Scripts/autoload.gd" id="5_21xkr"]
-[ext_resource type="PackedScene" uid="uid://cgmyjbk2yjy2b" path="res://Scenes/wall.tscn" id="7_6bp64"]
+[ext_resource type="Texture2D" uid="uid://n0smxt6ikyci" path="res://Art/floor.png" id="5_344ge"]
+[ext_resource type="PackedScene" uid="uid://bwsfg4fngp38g" path="res://Scenes/walls/walleft.tscn" id="6_k12tt"]
+[ext_resource type="PackedScene" uid="uid://cwfkyvyrueqac" path="res://Scenes/chair.tscn" id="7_k12tt"]
+[ext_resource type="PackedScene" uid="uid://dhvwtcsb41qbn" path="res://Scenes/walls/wallTup.tscn" id="8_b3802"]
+[ext_resource type="PackedScene" uid="uid://cjporh7whqsch" path="res://Scenes/sign.tscn" id="8_wsu2k"]
+[ext_resource type="PackedScene" uid="uid://baufs8gyqstxp" path="res://Scenes/walls/wallup.tscn" id="9_fevyy"]
+[ext_resource type="PackedScene" uid="uid://sioxhh7nmwwd" path="res://Scenes/walls/wallVmid.tscn" id="10_hibaj"]
+[ext_resource type="PackedScene" uid="uid://ggt0403rtntb" path="res://Scenes/walls/wallright.tscn" id="11_wsu2k"]
+[ext_resource type="PackedScene" uid="uid://b03ebr2wvvevw" path="res://Scenes/table.tscn" id="15_wsu2k"]
+[ext_resource type="AudioStream" uid="uid://8b8php4pg54h" path="res://Audio/Finding Coffee.mp3" id="17_h1bgf"]
+[ext_resource type="AudioStream" uid="uid://d32kdo4g2bpsf" path="res://Audio/Panic Girl.mp3" id="18_b3802"]
 
 [node name="Main" type="Node2D" unique_id=1010173669]
 y_sort_enabled = true
@@ -15,71 +27,956 @@ color = Color(0.13319641, 0.13319641, 0.13319638, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=344837400]
 
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer" unique_id=97837408]
+position = Vector2(1797.9999, 99.00001)
+scale = Vector2(0.20458335, 0.19277775)
+texture = ExtResource("3_wsu2k")
+
 [node name="Main Clock" parent="CanvasLayer" unique_id=284320084 instance=ExtResource("4_kry3j")]
-position = Vector2(1825, -3)
+position = Vector2(1685, 50)
 
 [node name="RoundLabel" parent="CanvasLayer" unique_id=47856330 instance=ExtResource("2_21xkr")]
 position = Vector2(36, 5)
 
-[node name="Walls" type="Node2D" parent="." unique_id=207446459]
-y_sort_enabled = true
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=1901435984]
+visible = false
+position = Vector2(903.0001, 576.99976)
+scale = Vector2(0.35252526, 0.35252526)
+texture = ExtResource("4_k12tt")
 
-[node name="Wall" parent="Walls" unique_id=1294686146 instance=ExtResource("7_6bp64")]
-position = Vector2(-1858.0001, 726.00006)
-scale = Vector2(10, 10)
+[node name="Sprite2D3" type="Sprite2D" parent="CanvasLayer" unique_id=1387925860]
+self_modulate = Color(1, 0.13, 0.13, 1)
+position = Vector2(969, 594)
+scale = Vector2(1, 0.7488889)
+texture = ExtResource("3_wsu2k")
 
-[node name="Wall2" parent="Walls" unique_id=825676046 instance=ExtResource("7_6bp64")]
-position = Vector2(-1820, 1034)
-scale = Vector2(10, 10)
+[node name="Label" type="Label" parent="CanvasLayer/Sprite2D3" unique_id=1840113004]
+offset_left = -494.0
+offset_top = -356.5282
+offset_right = 438.0
+offset_bottom = -7.5281982
+theme_override_font_sizes/font_size = 160
+text = "11 collected"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=2065211277]
-z_index = -1
+z_index = -2
 position = Vector2(537, 411)
-scale = Vector2(60, 60)
-texture = ExtResource("1_jjgbg")
+scale = Vector2(3, 3)
+texture = ExtResource("5_344ge")
 metadata/_edit_lock_ = true
 
+[node name="Background2" type="Sprite2D" parent="." unique_id=2107207530]
+z_index = -2
+position = Vector2(-8499, 463)
+scale = Vector2(3, 3)
+texture = ExtResource("5_344ge")
+metadata/_edit_lock_ = true
+
+[node name="Background3" type="Sprite2D" parent="." unique_id=273193360]
+z_index = -2
+position = Vector2(-8377, 5593)
+scale = Vector2(3, 3)
+texture = ExtResource("5_344ge")
+metadata/_edit_lock_ = true
+
+[node name="Background4" type="Sprite2D" parent="." unique_id=233212642]
+z_index = -2
+position = Vector2(-2200, 5576)
+scale = Vector2(3, 3)
+texture = ExtResource("5_344ge")
+metadata/_edit_lock_ = true
+
+[node name="Background5" type="Sprite2D" parent="." unique_id=1793182581]
+z_index = -2
+position = Vector2(5233, 5367)
+scale = Vector2(3, 3)
+texture = ExtResource("5_344ge")
+metadata/_edit_lock_ = true
+
+[node name="Background6" type="Sprite2D" parent="." unique_id=1738267619]
+z_index = -2
+position = Vector2(5809, -636)
+scale = Vector2(3, 3)
+texture = ExtResource("5_344ge")
+metadata/_edit_lock_ = true
+
+[node name="Background7" type="Sprite2D" parent="." unique_id=1839063455]
+z_index = -2
+position = Vector2(-170, -3236)
+scale = Vector2(3, 3)
+texture = ExtResource("5_344ge")
+metadata/_edit_lock_ = true
+
+[node name="Background8" type="Sprite2D" parent="." unique_id=1726320074]
+z_index = -2
+position = Vector2(-170, -3236)
+scale = Vector2(3, 3)
+texture = ExtResource("5_344ge")
+metadata/_edit_lock_ = true
+
+[node name="CMSpawnpoints" type="Node2D" parent="." unique_id=848935294]
+z_index = -1
+
+[node name="Marker2D" type="Marker2D" parent="CMSpawnpoints" unique_id=878078579]
+position = Vector2(-2614, 1821)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D" unique_id=2136697177]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D2" type="Marker2D" parent="CMSpawnpoints" unique_id=1584463299]
+position = Vector2(-1214, 2023)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D2" unique_id=2128649618]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D3" type="Marker2D" parent="CMSpawnpoints" unique_id=186594500]
+position = Vector2(363, 2053)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D3" unique_id=2130018556]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D4" type="Marker2D" parent="CMSpawnpoints" unique_id=96953010]
+position = Vector2(1531, 1853)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D4" unique_id=1763277295]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D5" type="Marker2D" parent="CMSpawnpoints" unique_id=384075115]
+position = Vector2(892, -1049)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D5" unique_id=184876840]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D6" type="Marker2D" parent="CMSpawnpoints" unique_id=1985350223]
+position = Vector2(4840, -1127)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D6" unique_id=735264766]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D7" type="Marker2D" parent="CMSpawnpoints" unique_id=303037141]
+position = Vector2(2772, -1060)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D7" unique_id=1792182928]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D8" type="Marker2D" parent="CMSpawnpoints" unique_id=1893464930]
+position = Vector2(1360, 163)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D8" unique_id=651990506]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D9" type="Marker2D" parent="CMSpawnpoints" unique_id=2092832807]
+position = Vector2(3912, 180)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D9" unique_id=1154094017]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D10" type="Marker2D" parent="CMSpawnpoints" unique_id=1386962341]
+position = Vector2(3929, 3776)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D10" unique_id=768025474]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D11" type="Marker2D" parent="CMSpawnpoints" unique_id=1856455460]
+position = Vector2(4036, 1914)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D11" unique_id=381408985]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D12" type="Marker2D" parent="CMSpawnpoints" unique_id=332806956]
+position = Vector2(1654, 3723)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D12" unique_id=1331534761]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D13" type="Marker2D" parent="CMSpawnpoints" unique_id=451198625]
+position = Vector2(320, 3821)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D13" unique_id=1910884707]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D14" type="Marker2D" parent="CMSpawnpoints" unique_id=495401494]
+position = Vector2(-969, 3821)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D14" unique_id=714135937]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D15" type="Marker2D" parent="CMSpawnpoints" unique_id=1241720415]
+position = Vector2(-2312, 3830)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D15" unique_id=706433316]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D16" type="Marker2D" parent="CMSpawnpoints" unique_id=1615924705]
+position = Vector2(-3001, 3821)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D16" unique_id=1367375206]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D17" type="Marker2D" parent="CMSpawnpoints" unique_id=1586477124]
+position = Vector2(-3207, 2093)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D17" unique_id=297471502]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D18" type="Marker2D" parent="CMSpawnpoints" unique_id=591947992]
+position = Vector2(-1434, 2836)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D18" unique_id=1350053923]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D19" type="Marker2D" parent="CMSpawnpoints" unique_id=1670622123]
+position = Vector2(3097, 2854)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D19" unique_id=1489729940]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
+[node name="Marker2D20" type="Marker2D" parent="CMSpawnpoints" unique_id=679446366]
+position = Vector2(2990, 687)
+
+[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/Marker2D20" unique_id=421066756]
+modulate = Color(1, 0.90133333, 0.26, 1)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("3_wsu2k")
+
 [node name="player" parent="." unique_id=1794362963 groups=["player"] instance=ExtResource("2_bo1nx")]
-position = Vector2(-588, 280)
+position = Vector2(-113, 912)
 
 [node name="Autoload" type="Node" parent="." unique_id=1530690763]
 script = ExtResource("5_21xkr")
 
-[node name="CMSpawnpoints" type="Node" parent="." unique_id=1791171202]
+[node name="Items" type="Node2D" parent="." unique_id=110590035]
+y_sort_enabled = true
 
-[node name="sp" type="Marker2D" parent="CMSpawnpoints" unique_id=830624531]
-position = Vector2(525, 1471)
+[node name="Table" parent="Items" unique_id=1979667232 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(-2208, 1760)
+scale = Vector2(0.5, 0.5)
 
-[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp" unique_id=621022022]
-modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
-texture = ExtResource("1_jjgbg")
+[node name="Table17" parent="Items" unique_id=43320859 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(-3748, 2342)
+scale = Vector2(0.5, 0.5)
 
-[node name="sp2" type="Marker2D" parent="CMSpawnpoints" unique_id=996270341]
-position = Vector2(-847, 1702)
+[node name="Table18" parent="Items" unique_id=1201819635 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(-3121, 1608)
+scale = Vector2(0.5, 0.5)
 
-[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp2" unique_id=448357885]
-modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
-texture = ExtResource("1_jjgbg")
+[node name="Table44" parent="Items" unique_id=987587785 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(-3500, -344)
+scale = Vector2(0.5, 0.5)
 
-[node name="sp3" type="Marker2D" parent="CMSpawnpoints" unique_id=776304964]
-position = Vector2(-315, 2134)
+[node name="Table25" parent="Items" unique_id=967107329 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(2154, -215)
+scale = Vector2(0.5, 0.5)
 
-[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp3" unique_id=1655300557]
-modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
-texture = ExtResource("1_jjgbg")
+[node name="Table26" parent="Items" unique_id=1877112586 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(1298, -215)
+scale = Vector2(0.5, 0.5)
 
-[node name="sp4" type="Marker2D" parent="CMSpawnpoints" unique_id=1270239137]
-position = Vector2(1617, 588)
+[node name="Table19" parent="Items" unique_id=193264391 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(-2924, 3193)
+scale = Vector2(0.5, 0.5)
 
-[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp4" unique_id=782950054]
-modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
-position = Vector2(-1794, 996)
-texture = ExtResource("1_jjgbg")
+[node name="Table2" parent="Items" unique_id=1287487318 instance=ExtResource("15_wsu2k")]
+position = Vector2(-836, 1715)
+scale = Vector2(0.5, 0.5)
 
-[node name="sp5" type="Marker2D" parent="CMSpawnpoints" unique_id=1975674567]
-position = Vector2(-450, 1316)
+[node name="Table3" parent="Items" unique_id=1267381021 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(-1265, 1653)
+scale = Vector2(0.5, 0.5)
 
-[node name="Sprite2D" type="Sprite2D" parent="CMSpawnpoints/sp5" unique_id=1333386940]
-modulate = Color(0.0838375, 0.35988063, 0.3135984, 1)
-position = Vector2(-81, 0)
-texture = ExtResource("1_jjgbg")
+[node name="Table45" parent="Items" unique_id=1504675794 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(-3508, -780)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table4" parent="Items" unique_id=36993114 instance=ExtResource("15_wsu2k")]
+position = Vector2(509, 1729)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table38" parent="Items" unique_id=751427222 instance=ExtResource("15_wsu2k")]
+position = Vector2(1297, 511)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table5" parent="Items" unique_id=951123451 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(80, 1667)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table20" parent="Items" unique_id=651251065 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(80, 1667)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table7" parent="Items" unique_id=1411049096 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(1805, 1818)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table37" parent="Items" unique_id=1448745466 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(3409, 572)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table21" parent="Items" unique_id=1484240605 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(2001, -599)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table22" parent="Items" unique_id=1300473312 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(2311, -506)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table23" parent="Items" unique_id=739621507 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(1168, -601)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table24" parent="Items" unique_id=1875935543 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(1438, -599)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table27" parent="Items" unique_id=1768951147 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(2945, -209)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table28" parent="Items" unique_id=855369154 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(2792, -516)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table29" parent="Items" unique_id=1986213854 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(3070, -525)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table30" parent="Items" unique_id=194680356 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(3651, -220)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table31" parent="Items" unique_id=918399797 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(3502, -516)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table32" parent="Items" unique_id=1821023189 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(3772, -795)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table33" parent="Items" unique_id=283635339 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(4345, -221)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table34" parent="Items" unique_id=351427248 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(4196, -516)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table35" parent="Items" unique_id=1754836744 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(4462, -522)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table6" parent="Items" unique_id=2140449621 instance=ExtResource("15_wsu2k")]
+z_index = 1
+position = Vector2(-2029, 3560)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table8" parent="Items" unique_id=300225021 instance=ExtResource("15_wsu2k")]
+position = Vector2(-657, 3515)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table9" parent="Items" unique_id=1642602512 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(-1086, 3453)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table10" parent="Items" unique_id=2005168372 instance=ExtResource("15_wsu2k")]
+position = Vector2(688, 3529)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table11" parent="Items" unique_id=821825674 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(259, 3467)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table12" parent="Items" unique_id=863786009 instance=ExtResource("7_k12tt")]
+y_sort_enabled = false
+position = Vector2(1984, 3618)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table13" parent="Items" unique_id=1084625314 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(-2242, 547)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table14" parent="Items" unique_id=2085291405 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(1549, 1185)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table36" parent="Items" unique_id=312400242 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(4095, 600)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table39" parent="Items" unique_id=1219764135 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(4916, 2050)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table40" parent="Items" unique_id=1876010867 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(4435, 2442)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table41" parent="Items" unique_id=2018682240 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(4065, 3086)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table42" parent="Items" unique_id=849591274 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(4849, 3449)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table43" parent="Items" unique_id=974345448 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(4390, 3664)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table15" parent="Items" unique_id=1339276175 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(-904, 2909)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table16" parent="Items" unique_id=1211888871 instance=ExtResource("8_wsu2k")]
+y_sort_enabled = false
+position = Vector2(573, 2554)
+scale = Vector2(0.5, 0.5)
+
+[node name="Walls" type="Node2D" parent="." unique_id=207446459]
+y_sort_enabled = true
+scale = Vector2(10, 10)
+
+[node name="Basewall2" parent="Walls" unique_id=1582238851 instance=ExtResource("3_jkdf5")]
+position = Vector2(-234.4, 237.4)
+
+[node name="Basewall11" parent="Walls" unique_id=731058465 instance=ExtResource("3_jkdf5")]
+position = Vector2(-273.7, 37.7)
+
+[node name="Basewall52" parent="Walls" unique_id=1335629826 instance=ExtResource("3_jkdf5")]
+position = Vector2(-332.2, -95.79999)
+
+[node name="Basewall53" parent="Walls" unique_id=1747886053 instance=ExtResource("3_jkdf5")]
+position = Vector2(-314.69998, -96.399994)
+
+[node name="Basewall104" parent="Walls" unique_id=1768131665 instance=ExtResource("3_jkdf5")]
+position = Vector2(122.29996, -155.29999)
+
+[node name="Basewall105" parent="Walls" unique_id=120298415 instance=ExtResource("3_jkdf5")]
+position = Vector2(77.599976, -154.99998)
+
+[node name="Basewall106" parent="Walls" unique_id=324814088 instance=ExtResource("3_jkdf5")]
+position = Vector2(212.39998, -155.3)
+
+[node name="Basewall107" parent="Walls" unique_id=1694632534 instance=ExtResource("3_jkdf5")]
+position = Vector2(167.7, -155)
+
+[node name="Basewall108" parent="Walls" unique_id=706310374 instance=ExtResource("3_jkdf5")]
+position = Vector2(303.89996, -155.99998)
+
+[node name="Basewall109" parent="Walls" unique_id=2091944337 instance=ExtResource("3_jkdf5")]
+position = Vector2(259.19998, -155.69998)
+
+[node name="Basewall110" parent="Walls" unique_id=1071478424 instance=ExtResource("3_jkdf5")]
+position = Vector2(394, -156)
+
+[node name="Basewall111" parent="Walls" unique_id=177321457 instance=ExtResource("3_jkdf5")]
+position = Vector2(349.3, -155.7)
+
+[node name="Basewall117" parent="Walls" unique_id=1986415547 instance=ExtResource("3_jkdf5")]
+position = Vector2(438, -155.7)
+
+[node name="Basewall127" parent="Walls" unique_id=64561928 instance=ExtResource("3_jkdf5")]
+position = Vector2(455.5, -155.7)
+
+[node name="Basewall54" parent="Walls" unique_id=91220152 instance=ExtResource("3_jkdf5")]
+position = Vector2(-377.90002, -96.5)
+
+[node name="Basewall41" parent="Walls" unique_id=1974509940 instance=ExtResource("3_jkdf5")]
+position = Vector2(-228.70001, 37.7)
+
+[node name="Basewall42" parent="Walls" unique_id=1973440570 instance=ExtResource("3_jkdf5")]
+position = Vector2(-186.30002, 37.2)
+
+[node name="Basewall43" parent="Walls" unique_id=1082921876 instance=ExtResource("3_jkdf5")]
+position = Vector2(-141.30002, 37.2)
+
+[node name="Basewall44" parent="Walls" unique_id=1674488041 instance=ExtResource("3_jkdf5")]
+position = Vector2(-95.30002, 37.2)
+
+[node name="Basewall45" parent="Walls" unique_id=214619566 instance=ExtResource("3_jkdf5")]
+position = Vector2(-50.30002, 37.2)
+
+[node name="Basewall46" parent="Walls" unique_id=1204292704 instance=ExtResource("3_jkdf5")]
+position = Vector2(-7.9000244, 36.7)
+
+[node name="Basewall12" parent="Walls" unique_id=1305388116 instance=ExtResource("3_jkdf5")]
+position = Vector2(-189.5, 237.4)
+
+[node name="Basewall5" parent="Walls" unique_id=579437749 instance=ExtResource("3_jkdf5")]
+position = Vector2(-233.79999, 147.09999)
+
+[node name="Basewall15" parent="Walls" unique_id=1914640675 instance=ExtResource("3_jkdf5")]
+position = Vector2(-235.19998, 146.90001)
+
+[node name="Basewall96" parent="Walls" unique_id=1797158250 instance=ExtResource("3_jkdf5")]
+position = Vector2(-258.9, 146.9)
+
+[node name="Basewall7" parent="Walls" unique_id=1560170802 instance=ExtResource("8_b3802")]
+position = Vector2(-145.3, 237.2)
+
+[node name="Basewall8" parent="Walls" unique_id=796728893 instance=ExtResource("9_fevyy")]
+position = Vector2(-146.00002, 145.6)
+
+[node name="Basewall37" parent="Walls" unique_id=1843068707 instance=ExtResource("9_fevyy")]
+position = Vector2(-280, 150.59999)
+
+[node name="Basewall9" parent="Walls" unique_id=547656867 instance=ExtResource("10_hibaj")]
+position = Vector2(-146.3, 191.69998)
+
+[node name="Basewall13" parent="Walls" unique_id=350438950 instance=ExtResource("10_hibaj")]
+position = Vector2(-280.19998, 195)
+
+[node name="Basewall16" parent="Walls" unique_id=512791449 instance=ExtResource("11_wsu2k")]
+position = Vector2(-189.2, 147.4)
+
+[node name="Basewall17" parent="Walls" unique_id=646152837 instance=ExtResource("3_jkdf5")]
+position = Vector2(-100.50003, 237.4)
+
+[node name="Basewall18" parent="Walls" unique_id=1633284601 instance=ExtResource("3_jkdf5")]
+position = Vector2(-55.600037, 237.4)
+
+[node name="Basewall19" parent="Walls" unique_id=1919583598 instance=ExtResource("3_jkdf5")]
+position = Vector2(-120.100006, 145.2)
+
+[node name="Basewall20" parent="Walls" unique_id=38119047 instance=ExtResource("8_b3802")]
+position = Vector2(-11.40004, 237.2)
+
+[node name="Basewall21" parent="Walls" unique_id=219467902 instance=ExtResource("9_fevyy")]
+position = Vector2(-12.100052, 145.6)
+
+[node name="Basewall22" parent="Walls" unique_id=935219967 instance=ExtResource("10_hibaj")]
+position = Vector2(-12.40004, 191.69998)
+
+[node name="Basewall23" parent="Walls" unique_id=1551985417 instance=ExtResource("11_wsu2k")]
+position = Vector2(-74.799995, 145)
+
+[node name="Basewall24" parent="Walls" unique_id=1391028303 instance=ExtResource("8_b3802")]
+position = Vector2(-10.800018, 238.59999)
+
+[node name="Basewall25" parent="Walls" unique_id=1962799045 instance=ExtResource("9_fevyy")]
+position = Vector2(-11.5000305, 147)
+
+[node name="Basewall26" parent="Walls" unique_id=1808173318 instance=ExtResource("10_hibaj")]
+position = Vector2(-11.800018, 193.09998)
+
+[node name="Basewall27" parent="Walls" unique_id=103542046 instance=ExtResource("3_jkdf5")]
+position = Vector2(33.999954, 238.79999)
+
+[node name="Basewall28" parent="Walls" unique_id=1316988506 instance=ExtResource("3_jkdf5")]
+position = Vector2(78.89995, 238.79999)
+
+[node name="Basewall29" parent="Walls" unique_id=1411796159 instance=ExtResource("3_jkdf5")]
+position = Vector2(14.399979, 146.59999)
+
+[node name="Basewall30" parent="Walls" unique_id=1143934924 instance=ExtResource("8_b3802")]
+position = Vector2(123.099945, 238.59999)
+
+[node name="Basewall31" parent="Walls" unique_id=1712957351 instance=ExtResource("9_fevyy")]
+position = Vector2(122.39993, 147)
+
+[node name="Basewall32" parent="Walls" unique_id=265664682 instance=ExtResource("10_hibaj")]
+position = Vector2(122.099945, 193.09998)
+
+[node name="Basewall33" parent="Walls" unique_id=835321204 instance=ExtResource("11_wsu2k")]
+position = Vector2(59.69999, 146.4)
+
+[node name="Basewall34" parent="Walls" unique_id=732914604 instance=ExtResource("3_jkdf5")]
+position = Vector2(166.29999, 237.6)
+
+[node name="Basewall35" parent="Walls" unique_id=252084770 instance=ExtResource("3_jkdf5")]
+position = Vector2(208.79999, 237.3)
+
+[node name="Basewall36" parent="Walls" unique_id=425071614 instance=ExtResource("3_jkdf5")]
+position = Vector2(149.49997, 147.49998)
+
+[node name="Basewall38" parent="Walls" unique_id=2005387733 instance=ExtResource("9_fevyy")]
+position = Vector2(257.49994, 147.9)
+
+[node name="Basewall39" parent="Walls" unique_id=1427166753 instance=ExtResource("10_hibaj")]
+position = Vector2(257.19995, 193.99997)
+
+[node name="Basewall48" parent="Walls" unique_id=1354080508 instance=ExtResource("10_hibaj")]
+position = Vector2(56.40001, -4.799988)
+
+[node name="Basewall51" parent="Walls" unique_id=14878049 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.5, 39.2)
+
+[node name="Basewall55" parent="Walls" unique_id=80728149 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.5, 82.399994)
+
+[node name="Basewall56" parent="Walls" unique_id=2055137304 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.5, 128.3)
+
+[node name="Basewall57" parent="Walls" unique_id=1842541960 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.5, 171.5)
+
+[node name="Basewall58" parent="Walls" unique_id=1892176349 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.5, 39.2)
+
+[node name="Basewall141" parent="Walls" unique_id=1206070356 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.1, -4.699997)
+
+[node name="Basewall144" parent="Walls" unique_id=864440582 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.5, -48.6)
+
+[node name="Basewall145" parent="Walls" unique_id=1861059475 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.9, -92.899994)
+
+[node name="Basewall142" parent="Walls" unique_id=179126647 instance=ExtResource("10_hibaj")]
+position = Vector2(-294.1, -1.800003)
+
+[node name="Basewall143" parent="Walls" unique_id=1308650449 instance=ExtResource("10_hibaj")]
+position = Vector2(-294.1, -1.800003)
+
+[node name="Basewall146" parent="Walls" unique_id=940441283 instance=ExtResource("10_hibaj")]
+position = Vector2(-294.5, -47.299995)
+
+[node name="Basewall147" parent="Walls" unique_id=1656430312 instance=ExtResource("10_hibaj")]
+position = Vector2(-293.7, -93.2)
+
+[node name="Basewall59" parent="Walls" unique_id=449065444 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.5, 82.399994)
+
+[node name="Basewall60" parent="Walls" unique_id=1153935064 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.5, 128.3)
+
+[node name="Basewall61" parent="Walls" unique_id=316498893 instance=ExtResource("10_hibaj")]
+position = Vector2(-403.5, 171.5)
+
+[node name="Basewall64" parent="Walls" unique_id=129802851 instance=ExtResource("10_hibaj")]
+position = Vector2(-404.5, 217.49998)
+
+[node name="Basewall97" parent="Walls" unique_id=1587142789 instance=ExtResource("10_hibaj")]
+position = Vector2(-404.5, 260.69998)
+
+[node name="Basewall98" parent="Walls" unique_id=1715986077 instance=ExtResource("10_hibaj")]
+position = Vector2(-404.5, 306.59998)
+
+[node name="Basewall99" parent="Walls" unique_id=364564673 instance=ExtResource("10_hibaj")]
+position = Vector2(-404.5, 349.8)
+
+[node name="Basewall100" parent="Walls" unique_id=1455478246 instance=ExtResource("10_hibaj")]
+position = Vector2(-404.1, 395.9)
+
+[node name="Basewall118" parent="Walls" unique_id=1124521342 instance=ExtResource("10_hibaj")]
+position = Vector2(517.2999, 25.300001)
+
+[node name="Basewall119" parent="Walls" unique_id=1378849126 instance=ExtResource("10_hibaj")]
+position = Vector2(517.2999, 68.49999)
+
+[node name="Basewall120" parent="Walls" unique_id=156853060 instance=ExtResource("10_hibaj")]
+position = Vector2(517.2999, 114.4)
+
+[node name="Basewall121" parent="Walls" unique_id=2062393206 instance=ExtResource("10_hibaj")]
+position = Vector2(517.2999, 157.6)
+
+[node name="Basewall122" parent="Walls" unique_id=431623038 instance=ExtResource("10_hibaj")]
+position = Vector2(516.2999, 203.59999)
+
+[node name="Basewall123" parent="Walls" unique_id=1620429411 instance=ExtResource("10_hibaj")]
+position = Vector2(516.2999, 246.79999)
+
+[node name="Basewall124" parent="Walls" unique_id=764229110 instance=ExtResource("10_hibaj")]
+position = Vector2(516.2999, 292.69998)
+
+[node name="Basewall125" parent="Walls" unique_id=860674245 instance=ExtResource("10_hibaj")]
+position = Vector2(516.2999, 335.9)
+
+[node name="Basewall126" parent="Walls" unique_id=1496645773 instance=ExtResource("10_hibaj")]
+position = Vector2(516.69995, 382)
+
+[node name="Basewall132" parent="Walls" unique_id=1578903337 instance=ExtResource("10_hibaj")]
+position = Vector2(517.2, -159.69998)
+
+[node name="Basewall133" parent="Walls" unique_id=137714558 instance=ExtResource("10_hibaj")]
+position = Vector2(517.2, -113.79999)
+
+[node name="Basewall134" parent="Walls" unique_id=1215918569 instance=ExtResource("10_hibaj")]
+position = Vector2(517.2, -70.599976)
+
+[node name="Basewall135" parent="Walls" unique_id=1021419402 instance=ExtResource("10_hibaj")]
+position = Vector2(517.60004, -24.49997)
+
+[node name="Basewall49" parent="Walls" unique_id=19227926 instance=ExtResource("10_hibaj")]
+position = Vector2(56.399998, -51.299995)
+
+[node name="Basewall50" parent="Walls" unique_id=1918251655 instance=ExtResource("10_hibaj")]
+position = Vector2(57.6, -99)
+
+[node name="Basewall112" parent="Walls" unique_id=771677105 instance=ExtResource("10_hibaj")]
+position = Vector2(57.6, -144.7)
+
+[node name="Basewall40" parent="Walls" unique_id=1742177827 instance=ExtResource("11_wsu2k")]
+position = Vector2(194.79999, 147.29999)
+
+[node name="Basewall3" parent="Walls" unique_id=582873341 instance=ExtResource("3_jkdf5")]
+position = Vector2(-216.49998, 417.39996)
+
+[node name="Basewall62" parent="Walls" unique_id=615834063 instance=ExtResource("3_jkdf5")]
+position = Vector2(-171.59999, 417.39996)
+
+[node name="Basewall6" parent="Walls" unique_id=890958828 instance=ExtResource("3_jkdf5")]
+position = Vector2(-331, 417.2)
+
+[node name="Basewall101" parent="Walls" unique_id=2057359809 instance=ExtResource("3_jkdf5")]
+position = Vector2(-286.1, 417.2)
+
+[node name="Basewall103" parent="Walls" unique_id=1938909542 instance=ExtResource("3_jkdf5")]
+position = Vector2(-341.1, 417.7)
+
+[node name="Basewall10" parent="Walls" unique_id=1625344693 instance=ExtResource("3_jkdf5")]
+position = Vector2(-215.89998, 327.09998)
+
+[node name="Basewall63" parent="Walls" unique_id=1101753852 instance=ExtResource("3_jkdf5")]
+position = Vector2(-242.7, 326.7)
+
+[node name="Basewall65" parent="Walls" unique_id=1623570685 instance=ExtResource("8_b3802")]
+position = Vector2(-127.399994, 417.19998)
+
+[node name="Basewall66" parent="Walls" unique_id=1634732985 instance=ExtResource("9_fevyy")]
+position = Vector2(-128.1, 325.59998)
+
+[node name="Basewall149" parent="Walls" unique_id=987466595 instance=ExtResource("9_fevyy")]
+position = Vector2(-262.8, 327.9)
+
+[node name="Basewall67" parent="Walls" unique_id=2067800500 instance=ExtResource("10_hibaj")]
+position = Vector2(-128.4, 371.69995)
+
+[node name="Basewall68" parent="Walls" unique_id=422634709 instance=ExtResource("10_hibaj")]
+position = Vector2(-262.5, 375.3)
+
+[node name="Basewall70" parent="Walls" unique_id=45618962 instance=ExtResource("11_wsu2k")]
+position = Vector2(-171.29999, 327.39996)
+
+[node name="Basewall71" parent="Walls" unique_id=1286688699 instance=ExtResource("3_jkdf5")]
+position = Vector2(-82.60003, 417.39996)
+
+[node name="Basewall72" parent="Walls" unique_id=541298333 instance=ExtResource("3_jkdf5")]
+position = Vector2(-37.70004, 417.39996)
+
+[node name="Basewall73" parent="Walls" unique_id=1796959870 instance=ExtResource("3_jkdf5")]
+position = Vector2(-102.200005, 325.19998)
+
+[node name="Basewall74" parent="Walls" unique_id=1947976815 instance=ExtResource("8_b3802")]
+position = Vector2(6.4999595, 417.19998)
+
+[node name="Basewall75" parent="Walls" unique_id=2076127627 instance=ExtResource("9_fevyy")]
+position = Vector2(5.7999473, 325.59998)
+
+[node name="Basewall76" parent="Walls" unique_id=1440142327 instance=ExtResource("10_hibaj")]
+position = Vector2(5.4999595, 371.69995)
+
+[node name="Basewall77" parent="Walls" unique_id=1345615056 instance=ExtResource("11_wsu2k")]
+position = Vector2(-56.899998, 325)
+
+[node name="Basewall79" parent="Walls" unique_id=1614186633 instance=ExtResource("9_fevyy")]
+position = Vector2(6.3999686, 327)
+
+[node name="Basewall80" parent="Walls" unique_id=1776356219 instance=ExtResource("10_hibaj")]
+position = Vector2(6.099981, 373.09998)
+
+[node name="Basewall81" parent="Walls" unique_id=416685025 instance=ExtResource("3_jkdf5")]
+position = Vector2(51.899952, 418.8)
+
+[node name="Basewall82" parent="Walls" unique_id=756699664 instance=ExtResource("3_jkdf5")]
+position = Vector2(96.79995, 418.8)
+
+[node name="Basewall83" parent="Walls" unique_id=538260126 instance=ExtResource("3_jkdf5")]
+position = Vector2(32.299976, 326.59998)
+
+[node name="Basewall84" parent="Walls" unique_id=2099393061 instance=ExtResource("8_b3802")]
+position = Vector2(140.99995, 418.59998)
+
+[node name="Basewall85" parent="Walls" unique_id=1876139105 instance=ExtResource("9_fevyy")]
+position = Vector2(140.29994, 327)
+
+[node name="Basewall86" parent="Walls" unique_id=1982248222 instance=ExtResource("10_hibaj")]
+position = Vector2(139.99995, 373.09998)
+
+[node name="Basewall87" parent="Walls" unique_id=372541517 instance=ExtResource("11_wsu2k")]
+position = Vector2(77.59999, 326.39996)
+
+[node name="Basewall88" parent="Walls" unique_id=576391189 instance=ExtResource("3_jkdf5")]
+position = Vector2(186.99995, 419.69995)
+
+[node name="Basewall89" parent="Walls" unique_id=1205111666 instance=ExtResource("3_jkdf5")]
+position = Vector2(231.89995, 419.69995)
+
+[node name="Basewall102" parent="Walls" unique_id=1533870515 instance=ExtResource("3_jkdf5")]
+position = Vector2(322.8, 420.7)
+
+[node name="Basewall113" parent="Walls" unique_id=413169254 instance=ExtResource("3_jkdf5")]
+position = Vector2(366.5, 420)
+
+[node name="Basewall114" parent="Walls" unique_id=700319358 instance=ExtResource("3_jkdf5")]
+position = Vector2(410.2, 421.5)
+
+[node name="Basewall115" parent="Walls" unique_id=662087258 instance=ExtResource("3_jkdf5")]
+position = Vector2(453.90002, 422.2)
+
+[node name="Basewall90" parent="Walls" unique_id=648591579 instance=ExtResource("3_jkdf5")]
+position = Vector2(167.39998, 327.49997)
+
+[node name="Basewall128" parent="Walls" unique_id=1931632118 instance=ExtResource("3_jkdf5")]
+position = Vector2(393.9, 145.09999)
+
+[node name="Basewall139" parent="Walls" unique_id=1508158033 instance=ExtResource("3_jkdf5")]
+position = Vector2(435, 145.1)
+
+[node name="Basewall91" parent="Walls" unique_id=148679053 instance=ExtResource("8_b3802")]
+position = Vector2(276.09995, 419.49997)
+
+[node name="Basewall92" parent="Walls" unique_id=1270823452 instance=ExtResource("9_fevyy")]
+position = Vector2(275.39993, 327.89996)
+
+[node name="Basewall151" parent="Walls" unique_id=1963027789 instance=ExtResource("9_fevyy")]
+position = Vector2(368.59998, 146.9)
+
+[node name="Basewall93" parent="Walls" unique_id=927043182 instance=ExtResource("10_hibaj")]
+position = Vector2(275.09995, 373.99994)
+
+[node name="Basewall129" parent="Walls" unique_id=1406214677 instance=ExtResource("10_hibaj")]
+position = Vector2(366.3, 375.69998)
+
+[node name="Basewall130" parent="Walls" unique_id=814981802 instance=ExtResource("10_hibaj")]
+position = Vector2(367.4, 330.1)
+
+[node name="Basewall131" parent="Walls" unique_id=1358502786 instance=ExtResource("10_hibaj")]
+position = Vector2(366.8, 284)
+
+[node name="Basewall136" parent="Walls" unique_id=826702512 instance=ExtResource("10_hibaj")]
+position = Vector2(367.4, 237.9)
+
+[node name="Basewall137" parent="Walls" unique_id=1720259741 instance=ExtResource("10_hibaj")]
+position = Vector2(367.4, 193.1)
+
+[node name="Basewall94" parent="Walls" unique_id=596238789 instance=ExtResource("11_wsu2k")]
+position = Vector2(212.7, 327.3)
+
+[node name="Basewall95" parent="Walls" unique_id=632146976 instance=ExtResource("6_k12tt")]
+position = Vector2(-244.99998, 416.69998)
+
+[node name="Basewall" parent="Walls" unique_id=663333444 instance=ExtResource("11_wsu2k")]
+position = Vector2(37.30001, 36.4)
+
+[node name="Basewall4" parent="Walls" unique_id=1399527181 instance=ExtResource("6_k12tt")]
+position = Vector2(-263.59998, 237.20001)
+
+[node name="Basewall47" parent="Walls" unique_id=947356039 instance=ExtResource("6_k12tt")]
+position = Vector2(-386.69998, 417.2)
+
+[node name="Basewall78" parent="Walls" unique_id=1807880277 instance=ExtResource("11_wsu2k")]
+position = Vector2(500.00003, 423.19998)
+
+[node name="Basewall116" parent="Walls" unique_id=1775792709 instance=ExtResource("11_wsu2k")]
+position = Vector2(495.1, -155.6)
+
+[node name="Basewall140" parent="Walls" unique_id=1001581319 instance=ExtResource("11_wsu2k")]
+position = Vector2(472.4, 146.7)
+
+[node name="Basewall148" parent="Walls" unique_id=1608460 instance=ExtResource("11_wsu2k")]
+position = Vector2(239.90001, 236.7)
+
+[node name="Basewall150" parent="Walls" unique_id=126872254 instance=ExtResource("6_k12tt")]
+position = Vector2(-317.8, 38.699997)
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1272217230]
+z_index = -1
+position = Vector2(-3650.3748, 440.12494)
+scale = Vector2(0.53062487, 0.34861106)
+texture = ExtResource("3_wsu2k")
+
+[node name="Label" type="Label" parent="Sprite2D" unique_id=870146427]
+offset_left = -336.63187
+offset_top = -183.94408
+offset_right = 315.36813
+offset_bottom = 165.05592
+theme_override_colors/font_color = Color(0.68713665, 0.28320193, 1, 1)
+theme_override_font_sizes/font_size = 256
+text = "BOSS"
+
+[node name="lastcoffee" type="Marker2D" parent="." unique_id=1899712018]
+position = Vector2(-3506, -552)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=629597066]
+stream = ExtResource("17_h1bgf")
+autoplay = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=774127168]
+stream = ExtResource("18_b3802")
+
+[editable path="player"]
