@@ -23,6 +23,7 @@
 y_sort_enabled = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=189756036]
+visible = false
 color = Color(0.13319641, 0.13319641, 0.13319638, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=344837400]
