@@ -7,6 +7,7 @@ func _ready() -> void:
 	await get_tree().create_timer(2.0).timeout
 	$"../Sprite2D3".visible = false
 	Autoload.dead = false
+	Autoload.roundd = 0
 	countdown.call_deferred()
 	Autoload.collected.connect(cfclctd)
 	Autoload.race11.connect(On_race)
@@ -17,7 +18,9 @@ func countdown():
 	spawn_coffee()
 
 func cfclctd():
-	$Timer.stop()
+	print("Time: ", $Timer.time_left)
+	print("Stopped: ", $Timer.is_stopped())
+	print("Paused: ", $Timer.paused)
 	Autoload.nextround()
 	print("Round: ", Autoload.roundd)
 
@@ -26,11 +29,11 @@ func cfclctd():
 		return
 		
 	if Autoload.roundd < 10:
-		$"../Sprite2D3/Label".text = "\n" + str(Autoload.roundd) + "collected"
+		$"../Sprite2D3/Label".text = str(Autoload.roundd) + " collected"
 		$"../Sprite2D3".visible = true
 		await get_tree().create_timer(2.0).timeout
 		$"../Sprite2D3".visible = false
-		countdown()
+		spawn_coffee()
 
 func _process(_delta):
 	var remaining = ceil($Timer.time_left)
@@ -78,6 +81,8 @@ func spawn_coffee():
 
 
 func _on_timer_timeout() -> void:
+	print("TIMER EXPIRED")
+	$"../../AudioStreamPlayer2".stop()
 	Autoload.dead = true
 	$Timer.stop()
 	get_viewport().get_camera_2d().shake(10.0)
@@ -85,7 +90,7 @@ func _on_timer_timeout() -> void:
 	await $"../../player/AnimatedSprite2D".animation_finished
 	get_viewport().get_camera_2d().shake(10.0)
 	$"../Sprite2D".visible = true
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(5.0).timeout
 	get_tree().change_scene_to_file("res://Scenes/start.tscn")
 	
 func On_race():

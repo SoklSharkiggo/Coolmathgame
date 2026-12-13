@@ -23,7 +23,6 @@
 y_sort_enabled = true
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=189756036]
-visible = false
 color = Color(0.13319641, 0.13319641, 0.13319638, 1)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=344837400]
@@ -288,37 +287,30 @@ script = ExtResource("5_21xkr")
 y_sort_enabled = true
 
 [node name="Table" parent="Items" unique_id=1979667232 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(-2208, 1760)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table17" parent="Items" unique_id=43320859 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(-3748, 2342)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table18" parent="Items" unique_id=1201819635 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(-3121, 1608)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table44" parent="Items" unique_id=987587785 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(-3500, -344)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table25" parent="Items" unique_id=967107329 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(2154, -215)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table26" parent="Items" unique_id=1877112586 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(1298, -215)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table19" parent="Items" unique_id=193264391 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(-2924, 3193)
 scale = Vector2(0.5, 0.5)
 
@@ -341,6 +333,10 @@ position = Vector2(509, 1729)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table38" parent="Items" unique_id=751427222 instance=ExtResource("15_wsu2k")]
+position = Vector2(1297, 511)
+scale = Vector2(0.5, 0.5)
+
+[node name="Table46" parent="Items" unique_id=173247372 instance=ExtResource("15_wsu2k")]
 position = Vector2(1297, 511)
 scale = Vector2(0.5, 0.5)
 
@@ -385,7 +381,6 @@ position = Vector2(1438, -599)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table27" parent="Items" unique_id=1768951147 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(2945, -209)
 scale = Vector2(0.5, 0.5)
 
@@ -400,7 +395,6 @@ position = Vector2(3070, -525)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table30" parent="Items" unique_id=194680356 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(3651, -220)
 scale = Vector2(0.5, 0.5)
 
@@ -415,7 +409,6 @@ position = Vector2(3772, -795)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table33" parent="Items" unique_id=283635339 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(4345, -221)
 scale = Vector2(0.5, 0.5)
 
@@ -430,7 +423,6 @@ position = Vector2(4462, -522)
 scale = Vector2(0.5, 0.5)
 
 [node name="Table6" parent="Items" unique_id=2140449621 instance=ExtResource("15_wsu2k")]
-z_index = 1
 position = Vector2(-2029, 3560)
 scale = Vector2(0.5, 0.5)
 

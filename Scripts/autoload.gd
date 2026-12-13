@@ -3,8 +3,7 @@ extends Node
 
 var roundd = 0
 
-var timer = 431
-
+var timer = 10
 var dead = false
 
 func nextround():
